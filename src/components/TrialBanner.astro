@@ -1,0 +1,46 @@
+---
+interface Props {
+  ctaHref?: string;
+  ctaLabel?: string;
+}
+
+const {
+  ctaHref = '/pricing#trial',
+  ctaLabel = 'View Trial & Plans',
+} = Astro.props;
+---
+
+<section class="trial-section reveal" id="trial" aria-labelledby="trial-title">
+  <div class="trial-copy">
+    <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>SEVEN-DAY FREE TRIAL</span>
+    <h2 id="trial-title">Try the combined workflow <em>before choosing a plan.</em></h2>
+    <p>
+      Upload a contact list, choose email or WhatsApp checks, review combined results, and filter outcomes for seven days.
+    </p>
+    <a class="button button-light" href={ctaHref}>
+      {ctaLabel} <span class="button-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div class="trial-allowance">
+    <div class="allowance-head">
+      <span class="allowance-mark" aria-hidden="true">7d</span>
+      <div>
+        <span>DAILY TRIAL ALLOWANCE</span>
+        <b>Seven days · 1 user</b>
+      </div>
+    </div>
+
+    <div class="allowance-row">
+      <span><i class="allowance-badge">◈</i>Daily token allowance</span>
+      <b>20 <small>tokens / day</small></b>
+    </div>
+    <div class="allowance-row">
+      <span><i class="allowance-badge">✓</i>Email or WhatsApp check</span>
+      <b>1 <small>token / request</small></b>
+    </div>
+    <p>
+      Use your 20 daily tokens for either email checks or WhatsApp numbers. Unused daily tokens reset each day and do not accumulate.
+    </p>
+  </div>
+</section>

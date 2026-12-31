@@ -1,0 +1,42 @@
+---
+import { HEADER_NAV, SITE } from '../data/datasense';
+import BrandLogo from './BrandLogo.astro';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<div class="site-header-wrap">
+  <header class="site-header wrap">
+    <a class="wordmark" href="/" aria-label={`${SITE.brand} home`}>
+      <BrandLogo />
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      {HEADER_NAV.map((item) => {
+        const isActive = pathname === item.href;
+        return (
+          <a href={item.href} aria-current={isActive ? 'page' : undefined}>
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="header-actions">
+      <button class="sign-in-btn" type="button" data-open-signin>Sign In</button>
+      <a class="button button-small" href="/pricing#trial">
+        Start Free Trial <span class="button-arrow" aria-hidden="true">↗</span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+</div>

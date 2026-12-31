@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, SUPPORT_ISSUE_CATEGORIES, SUPPORT_TIERS } from '../data/datasense';
+---
+
+<BaseLayout
+  title={`Support — ${SITE.brand}`}
+  description="Need help with your Data Sense account, payment, token usage, or verification results? Submit a support request."
+>
+  <section class="page-hero">
+    <div class="wrap page-hero-grid">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>SUPPORT</span>
+        <h1>Get help with <em>Data Sense.</em></h1>
+        <p class="lead">
+          Need help with your account, a payment, token usage, or verification results? Tell us what happened so our support team can investigate.
+        </p>
+      </div>
+      <aside class="page-hero-meta">
+        <small>Security notice</small>
+        <p>
+          Do not include passwords, API keys, full payment-card details, or complete contact lists in your request.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-space wrap">
+    <div class="form-layout">
+      <div class="form-card reveal">
+        <div class="callout-card" style="margin-bottom: 24px;">
+          <h3>Form guidance</h3>
+          <p>
+            Do not include passwords, API keys, full payment-card details, or complete contact lists. Remove personal contact data and sensitive information before attaching screenshots.
+          </p>
+        </div>
+
+        <form id="support-form" novalidate>
+          <div class="form-grid">
+            <div class="field" data-field="name">
+              <label for="sup-name">Name <span class="req">*</span></label>
+              <input id="sup-name" name="name" type="text" required autocomplete="name" placeholder="Your full name" />
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field" data-field="email">
+              <label for="sup-email">Account email <span class="req">*</span></label>
+              <input id="sup-email" name="email" type="email" required autocomplete="email" placeholder="account@company.com" />
+              <span class="field-hint">Use the email associated with your Data Sense account where possible.</span>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="sup-company">Company or organization</label>
+              <input id="sup-company" name="company" type="text" autocomplete="organization" placeholder="Optional" />
+            </div>
+
+            <div class="field" data-field="category">
+              <label for="sup-category">Issue category <span class="req">*</span></label>
+              <select id="sup-category" name="category" required>
+                <option value="">Select an issue category</option>
+                {SUPPORT_ISSUE_CATEGORIES.map((cat) => (
+                  <option value={cat}>{cat}</option>
+                ))}
+              </select>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field-full" data-field="subject">
+              <label for="sup-subject">Subject <span class="req">*</span></label>
+              <input id="sup-subject" name="subject" type="text" required placeholder="Short summary of the issue" />
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field-full" data-field="description">
+              <label for="sup-description">Description <span class="req">*</span></label>
+              <textarea
+                id="sup-description"
+                name="description"
+                rows="4"
+                required
+                placeholder="Include what you were trying to do, what you expected, and what happened instead."
+              ></textarea>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field-full">
+              <label for="sup-steps">Steps to reproduce</label>
+              <textarea id="sup-steps" name="steps" rows="3" placeholder="Optional: list the steps that led to the issue"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="sup-when">When the issue occurred</label>
+              <input id="sup-when" name="occurredAt" type="text" placeholder="Optional: date, time, and time zone" />
+            </div>
+
+            <div class="field">
+              <label for="sup-ref">Batch, job, payment, or error reference</label>
+              <input id="sup-ref" name="reference" type="text" placeholder="Optional: e.g. JOB-1042 or PAY-..." />
+            </div>
+
+            <div class="field field-full" data-field="attachment">
+              <label for="sup-attachment">Screenshot or supporting attachment</label>
+              <input
+                id="sup-attachment"
+                name="attachment"
+                type="file"
+                accept=".png,.jpg,.jpeg,.pdf,.txt,.log"
+              />
+              <span class="field-hint">
+                Allowed types: PNG, JPG, PDF, TXT (max 5 MB). Remove personal contact data and sensitive information before attaching.
+              </span>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <p class="form-privacy-note">
+              Submitted details are used to investigate and respond to your request in accordance with our <a href="/privacy">Privacy Policy</a>.
+            </p>
+            <button class="button" type="submit" data-support-submit>
+              Submit Support Request <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div class="form-feedback" id="support-feedback" hidden role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="sidebar-stack reveal">
+        <div class="info-panel">
+          <h3>What happens next</h3>
+          <ul>
+            <li>Our support team reviews the issue and may ask for additional details.</li>
+            <li>Account, billing, token, and verification issues are investigated using the relevant references.</li>
+            <li>Issues requiring further investigation are escalated to the appropriate team, with support coordinating the follow-up.</li>
+            <li>Reply to the support email with your existing reference when adding details about the same issue.</li>
+          </ul>
+        </div>
+
+        <div class="info-panel">
+          <h3>Support availability</h3>
+          <ul>
+            {SUPPORT_TIERS.map((tier) => (
+              <li>
+                <strong>{tier.plan}:</strong> {tier.level} — {tier.detail}
+              </li>
+            ))}
+          </ul>
+          <p style="margin: 12px 0 0; color: var(--soft-ink); font-size: 0.8rem;">
+            Support hours and response targets are confirmed upon publication and service rollout.
+          </p>
+        </div>
+
+        <div class="info-panel">
+          <h3>Before submitting a request</h3>
+          <ul>
+            <li><strong>Token questions:</strong> Review token rules and allowances on <a href="/pricing" style="color: var(--accent-strong); font-weight: 700;">Pricing</a>.</li>
+            <li><strong>Verification questions:</strong> Review <a href="/how-it-works" style="color: var(--accent-strong); font-weight: 700;">How It Works</a> for result meanings and limitations.</li>
+            <li><strong>Sales or custom plans:</strong> Use <a href="/contact" style="color: var(--accent-strong); font-weight: 700;">Contact</a> for general enquiries and Custom Organization plans.</li>
+            <li><strong>Privacy or deletion requests:</strong> Refer to the <a href="/privacy" style="color: var(--accent-strong); font-weight: 700;">Privacy Policy</a>.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const setupSupportForm = () => {
+    const form = document.querySelector<HTMLFormElement>('#support-form');
+    if (!form) return;
+
+    const feedback = form.querySelector<HTMLElement>('#support-feedback');
+    const submitBtn = form.querySelector<HTMLButtonElement>('[data-support-submit]');
+    const fileInput = form.querySelector<HTMLInputElement>('#sup-attachment');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const maxFileBytes = 5 * 1024 * 1024;
+
+    const setError = (fieldKey: string, message: string) => {
+      const wrapper = form.querySelector<HTMLElement>(`[data-field="${fieldKey}"]`);
+      if (!wrapper) return;
+      wrapper.dataset.invalid = message ? 'true' : 'false';
+      const err = wrapper.querySelector<HTMLElement>('.field-error');
+      if (err) err.textContent = message;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (submitBtn?.disabled) return;
+
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const category = String(data.get('category') || '').trim();
+      const subject = String(data.get('subject') || '').trim();
+      const description = String(data.get('description') || '').trim();
+      const file = fileInput?.files?.[0];
+
+      ['name', 'email', 'category', 'subject', 'description', 'attachment'].forEach((k) => setError(k, ''));
+
+      let valid = true;
+      if (!name) {
+        setError('name', 'Name is required.');
+        valid = false;
+      }
+      if (!email || !emailRe.test(email)) {
+        setError('email', 'Please enter a valid account email address.');
+        valid = false;
+      }
+      if (!category) {
+        setError('category', 'Please select an issue category.');
+        valid = false;
+      }
+      if (!subject) {
+        setError('subject', 'Please provide a short subject.');
+        valid = false;
+      }
+      if (!description) {
+        setError('description', 'Please describe what happened.');
+        valid = false;
+      }
+      if (file && file.size > maxFileBytes) {
+        setError('attachment', 'Attachment must be 5 MB or smaller.');
+        valid = false;
+      }
+
+      if (!valid || !feedback) return;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting request…';
+      }
+
+      // Preview ticket acceptance (production integration attaches to configured support backend)
+      setTimeout(() => {
+        const refId = `DS-${Math.floor(100000 + Math.random() * 900000)}`;
+        feedback.hidden = false;
+        feedback.dataset.kind = 'success';
+        feedback.innerHTML = `Thanks for contacting Data Sense Support. Your request has been received. Keep your support reference <strong>${refId}</strong> for follow-up. Our team will respond using the email address you provided.`;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Submit Support Request <span class="button-arrow" aria-hidden="true">↗</span>';
+        }
+      }, 350);
+    });
+  };
+
+  document.addEventListener('astro:page-load', setupSupportForm);
+</script>

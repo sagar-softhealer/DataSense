@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrialBanner from '../components/TrialBanner.astro';
+import { SITE } from '../data/datasense';
+
+const focusPillars = [
+  {
+    index: '01',
+    title: 'One combined workflow',
+    description: 'Email and WhatsApp checks alongside the original contact information.',
+  },
+  {
+    index: '02',
+    title: 'Clear usage',
+    description: 'One token per check, with an estimate before processing.',
+  },
+  {
+    index: '03',
+    title: 'Team visibility',
+    description: 'Shared organization balances, member roles, and usage controls.',
+  },
+  {
+    index: '04',
+    title: 'Honest results',
+    description: 'Clear distinctions between conclusive results and unknown outcomes.',
+  },
+];
+---
+
+<BaseLayout
+  title={`About Us — ${SITE.brand}`}
+  description="Data Sense brings email and WhatsApp verification into one workflow with clear token pricing and honest verification results."
+>
+  <section class="page-hero">
+    <div class="wrap page-hero-grid">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>ABOUT DATA SENSE</span>
+        <h1>Helping teams check their contacts <em>in one place.</em></h1>
+        <p class="lead">
+          Data Sense brings email and WhatsApp verification into one workflow. Upload a contact list, choose your checks, review available domain details, and export combined results without moving between separate tools.
+        </p>
+      </div>
+      <aside class="page-hero-meta">
+        <small>Who we serve</small>
+        <p>
+          Individuals, sales and marketing teams, agencies, and organizations that need to review contact lists before using them in their workflows.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-space wrap">
+    <div class="channel-grid" data-stagger-group style="margin-bottom: 48px;">
+      <article class="callout-card reveal">
+        <h3>Our purpose</h3>
+        <p>
+          Make contact verification easier to manage, with clear results and token pricing that lets customers see the cost before they run a check.
+        </p>
+      </article>
+      <article class="callout-card reveal">
+        <h3>Who we serve</h3>
+        <p>
+          Individuals, sales and marketing teams, agencies, and organizations that review contact lists before outreach, onboarding, or CRM updates.
+        </p>
+      </article>
+    </div>
+
+    <div class="section-heading reveal">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>OUR PRINCIPLES</span>
+      <h2>What we <em>focus on.</em></h2>
+      <p>Every part of the product is designed around predictable billing and honest verification signals.</p>
+    </div>
+
+    <div class="workflow-pillars-grid" data-stagger-group style="margin-bottom: 48px;">
+      {focusPillars.map((item) => (
+        <article class="pillar-card reveal">
+          <div class="pillar-top">
+            <span class="pillar-index">{item.index}</span>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 56px;" class="reveal">
+      <a class="button" href="/pricing#trial">
+        Start Your 7-Day Free Trial <span class="button-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="button button-outline" href="/contact">
+        Contact Us <span class="button-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <TrialBanner />
+  </section>
+</BaseLayout>

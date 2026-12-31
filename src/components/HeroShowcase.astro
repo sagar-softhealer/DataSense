@@ -1,0 +1,119 @@
+<div class="hero-visual" aria-label="Preview of combined verification results">
+  <div class="hero-checks">
+    <div class="hero-check-card">
+      <span class="hero-channel-icon channel-email" aria-hidden="true">@</span>
+      <div class="hero-check-body">
+        <small>EMAIL + DOMAIN CHECK</small>
+        <code>alex@studio.co</code>
+        <span class="hero-check-result">✓ Valid · MX verified</span>
+      </div>
+      <i class="hero-check-meter" aria-hidden="true"></i>
+    </div>
+
+    <div class="hero-check-card">
+      <span class="hero-channel-icon channel-whatsapp" aria-hidden="true">☎</span>
+      <div class="hero-check-body">
+        <small>WHATSAPP CHECK</small>
+        <code>+1 202 555 0147</code>
+        <span class="hero-check-result">✓ Registered</span>
+      </div>
+      <i class="hero-check-meter" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <div class="hero-routing" aria-hidden="true">
+    <svg viewBox="0 0 540 76" preserveAspectRatio="none">
+      <path class="data-route" d="M135 0 C135 42 270 22 270 76" />
+      <path class="data-route" d="M405 0 C405 42 270 22 270 76" />
+      <path class="data-packet" d="M135 0 C135 42 270 22 270 76" />
+      <path class="data-packet" d="M405 0 C405 42 270 22 270 76" />
+    </svg>
+    <span class="routing-hub">
+      <span class="routing-hub-ring"></span>
+      <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+        <path d="M4 11 V6 C4 4.9 4.9 4 6 4 H11" stroke="#D4AF37" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M29 4 H34 C35.1 4 36 4.9 36 6 V11" stroke="#D4AF37" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M4 29 V34 C4 35.1 4.9 36 6 36 H11" stroke="#D4AF37" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M29 36 H34 C35.1 36 36 35.1 36 34 V29" stroke="#D4AF37" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="8.5" y="8.5" width="21.5" height="22.5" rx="3.8" fill="#FFFFFF" fill-opacity="0.16" />
+        <circle cx="13.5" cy="14" r="1.7" fill="#FFFFFF" />
+        <rect x="17" y="12.7" width="8.8" height="2.6" rx="1.3" fill="#FFFFFF" />
+        <circle cx="13.5" cy="19.6" r="1.7" fill="#FFFFFF" />
+        <rect x="17" y="18.3" width="8.8" height="2.6" rx="1.3" fill="#FFFFFF" />
+        <rect x="5" y="22.5" width="22.5" height="2.8" rx="1.4" fill="#D4AF37" />
+        <circle cx="28" cy="27.5" r="5.6" fill="#D4AF37" />
+        <path d="M25.6 27.6 L27.3 29.3 L30.6 26" stroke="#064E3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+  </div>
+
+  <div class="preview-card">
+    <div class="preview-top">
+      <div class="preview-title-group">
+        <span class="preview-kicker">COMBINED CONTACT LIST</span>
+        <b>outreach_contacts.csv</b>
+      </div>
+      <div class="preview-filter-pills" role="group" aria-label="Filter verification outcomes">
+        <button class="filter-pill" type="button" data-row-filter="all" aria-pressed="true">All</button>
+        <button class="filter-pill" type="button" data-row-filter="valid" aria-pressed="false">Valid</button>
+        <button class="filter-pill" type="button" data-row-filter="unknown" aria-pressed="false">Unknown</button>
+        <button class="filter-pill" type="button" data-row-filter="review" aria-pressed="false">Review</button>
+      </div>
+    </div>
+
+    <div class="preview-summary">
+      <span class="summary-icon" aria-hidden="true">✓</span>
+      <div class="preview-summary-text">
+        <b>Combined results ready</b>
+        <small>3 contacts · Domain details included</small>
+      </div>
+      <span class="complete-tag"><i></i><span>3 / 3 checked</span></span>
+    </div>
+
+    <div class="results-table" role="table" aria-label="Email and WhatsApp check results">
+      <div class="table-row table-heading" role="row">
+        <span role="columnheader">Contact &amp; Domain</span>
+        <span role="columnheader">Email</span>
+        <span role="columnheader">WhatsApp</span>
+      </div>
+      <div class="table-row" role="row" data-outcome="all valid">
+        <span role="cell" class="contact-cell">
+          <i class="avatar avatar-one">A</i>
+          <span class="contact-meta">
+            <span>alex@studio.co</span>
+            <span class="contact-domain">MX · studio.co</span>
+          </span>
+        </span>
+        <span role="cell"><span class="status-badge status-good">✓ Valid</span></span>
+        <span role="cell"><span class="status-badge status-good">✓ Registered</span></span>
+      </div>
+      <div class="table-row" role="row" data-outcome="all valid unknown">
+        <span role="cell" class="contact-cell">
+          <i class="avatar avatar-two">M</i>
+          <span class="contact-meta">
+            <span>maya@north.io</span>
+            <span class="contact-domain">MX · north.io</span>
+          </span>
+        </span>
+        <span role="cell"><span class="status-badge status-good">✓ Valid</span></span>
+        <span role="cell"><span class="status-badge status-unknown">? Unknown</span></span>
+      </div>
+      <div class="table-row" role="row" data-outcome="all review">
+        <span role="cell" class="contact-cell">
+          <i class="avatar avatar-three">J</i>
+          <span class="contact-meta">
+            <span>jordan@co.work</span>
+            <span class="contact-domain">Catch-all · co.work</span>
+          </span>
+        </span>
+        <span role="cell"><span class="status-badge status-review">! Review</span></span>
+        <span role="cell"><span class="status-badge status-good">✓ Registered</span></span>
+      </div>
+    </div>
+
+    <div class="preview-bottom">
+      <span>Export one combined CSV file</span>
+      <span>Used: <b data-hero-token-count>5 tokens</b></span>
+    </div>
+  </div>
+</div>

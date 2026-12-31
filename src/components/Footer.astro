@@ -1,0 +1,27 @@
+---
+import { FOOTER_NAV, SITE } from '../data/datasense';
+import BrandLogo from './BrandLogo.astro';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand-block">
+      <a class="wordmark" href="/" aria-label={`${SITE.brand} home`}>
+        <BrandLogo />
+      </a>
+      <p>{SITE.tagline}</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      {FOOTER_NAV.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <span>© 2026 {SITE.brand}</span>
+    <span class="footer-disclaimer">{SITE.disclaimer}</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>

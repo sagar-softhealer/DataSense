@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TokenEstimator from '../components/TokenEstimator.astro';
+import TrialBanner from '../components/TrialBanner.astro';
+import { HOW_IT_WORKS_STEPS, SITE, TOKEN_CONSUMPTION_TABLE } from '../data/datasense';
+---
+
+<BaseLayout
+  title={`How It Works — ${SITE.brand}`}
+  description="Understand how Data Sense handles uploads, email and WhatsApp check selection, token usage previews, combined results, and exports."
+>
+  <section class="page-hero">
+    <div class="wrap page-hero-grid">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>HOW IT WORKS</span>
+        <h1>One contact list.<br /><em>One verification workflow.</em></h1>
+        <p class="lead">
+          Upload your contacts once, choose email checks, WhatsApp checks, or both, preview your token usage, review combined outcomes, and export one clean file.
+        </p>
+      </div>
+      <aside class="page-hero-meta">
+        <small>Built for clarity</small>
+        <p>
+          Domain details returned with an email check are included automatically at no additional token cost.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="workflow-band section-space" aria-labelledby="steps-title">
+    <div class="wrap workflow-wrap">
+      <div class="workflow-sticky reveal">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>5-STEP PROCESS</span>
+        <h2 id="steps-title" style="font-family: var(--display); font-size: clamp(2rem, 3.3vw, 2.7rem); line-height: 1.1; margin-bottom: 14px;">
+          From upload to combined <em>export.</em>
+        </h2>
+        <p style="color: var(--muted); font-size: 1rem; margin-bottom: 24px;">
+          Follow one predictable flow whether you check a single contact or upload thousands of rows.
+        </p>
+        <a class="button" href="/pricing#trial">
+          Try It Free for 7 Days <span class="button-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="steps-list" data-stagger-group>
+        <span class="workflow-track" aria-hidden="true"><i class="workflow-track-fill"></i></span>
+        {HOW_IT_WORKS_STEPS.map((step) => (
+          <article class="workflow-step reveal">
+            <div class="step-header">
+              <span class="step-number">STEP {step.number}</span>
+              <h3>{step.title}</h3>
+            </div>
+            <p>{step.description}</p>
+            <p class="step-subdetail">{step.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space wrap" aria-labelledby="token-rules-title">
+    <div class="section-heading reveal">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>STEP 3 IN DETAIL</span>
+      <h2 id="token-rules-title">Preview <em>token usage</em> before starting.</h2>
+      <p>
+        Review the selected checks and estimated token requirement before starting. For example, checking both email and WhatsApp for 1,000 contacts requires 2,000 tokens, assuming all checks produce conclusive results.
+      </p>
+    </div>
+
+    <div class="data-table-wrap reveal" style="margin-bottom: 32px;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Selected checks</th>
+            <th class="num">Tokens consumed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {TOKEN_CONSUMPTION_TABLE.map((row) => (
+            <tr>
+              <td>{row.check}</td>
+              <td class="num">{row.tokens}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <TokenEstimator
+      title="Calculate tokens for your contact list"
+      subtitle="Adjust list size and selected channels to preview your estimated token requirement."
+    />
+  </section>
+
+  <section class="wrap" style="padding-bottom: clamp(64px, 7vw, 100px);">
+    <div class="callout-card reveal" style="margin-bottom: 36px;">
+      <h3>Result clarification</h3>
+      <p>
+        WhatsApp checks indicate whether a number is registered on WhatsApp; they do not establish recent activity. Email checks provide available validation signals and do not guarantee delivery. Unknown results remain clearly marked and do not consume tokens.
+      </p>
+    </div>
+
+    <TrialBanner ctaHref="/pricing#trial" ctaLabel="Try It Free for 7 Days" />
+  </section>
+</BaseLayout>

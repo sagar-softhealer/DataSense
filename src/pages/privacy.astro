@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/datasense';
+
+const sections = [
+  { id: 'overview', title: '1. Overview and scope' },
+  { id: 'data-collected', title: '2. Data collected' },
+  { id: 'processing', title: '3. Verification processing' },
+  { id: 'retention', title: '4. Storage, security, and retention' },
+  { id: 'rights', title: '5. Deletion and user rights' },
+];
+---
+
+<BaseLayout
+  title={`Privacy Policy — ${SITE.brand}`}
+  description="How Data Sense handles account information, uploaded contact data, verification providers, retention, and deletion requests."
+>
+  <section class="page-hero">
+    <div class="wrap page-hero-grid">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>PRIVACY POLICY</span>
+        <h1>How Data Sense handles <em>your data.</em></h1>
+        <p class="lead">
+          This page explains the account information and uploaded contact data Data Sense processes, why it is needed, which service providers are involved, and how users can request access or deletion.
+        </p>
+      </div>
+      <aside class="page-hero-meta">
+        <small>Pre-publication outline</small>
+        <p>
+          Final legal business identity, subprocessors, and retention windows should match the implemented production service before publication.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-space wrap">
+    <div class="doc-grid">
+      <nav class="doc-toc" aria-label="Privacy policy sections">
+        <small>On this page</small>
+        <ul>
+          {sections.map((s) => (
+            <li><a href={`#${s.id}`}>{s.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="doc-content">
+        <article class="doc-section reveal" id="overview">
+          <h2>1. Overview and legal contact</h2>
+          <p>
+            Data Sense processes account details and uploaded contact lists solely to operate email and WhatsApp verification workflows, estimate and track token usage, and provide customer support.
+          </p>
+          <ul>
+            <li>Legal business name and designated privacy contact email (to be published prior to launch).</li>
+            <li>Effective date and version history of policy updates.</li>
+            <li>Cookies, essential session handling, and analytics consent disclosures where applicable.</li>
+          </ul>
+        </article>
+
+        <article class="doc-section reveal" id="data-collected">
+          <h2>2. Account, billing, usage, and uploaded contact data</h2>
+          <ul>
+            <li>Account registration details (name, work email, organization workspace membership).</li>
+            <li>Subscription billing currency, plan tier, and payment/invoice references.</li>
+            <li>Token consumption logs, daily trial usage counters, and export history.</li>
+            <li>Uploaded contact records (email addresses, phone numbers, and matched columns).</li>
+          </ul>
+        </article>
+
+        <article class="doc-section reveal" id="processing">
+          <h2>3. How email and WhatsApp checks process uploaded data</h2>
+          <p>
+            Selected contact fields are routed to verification routines and subprocessors to retrieve email validation signals, domain details, and WhatsApp registration status.
+          </p>
+          <ul>
+            <li>Disclosure of verification providers, subprocessors, and cross-border data transfers.</li>
+            <li>Separation between organization workspace members based on configured roles and access controls.</li>
+          </ul>
+        </article>
+
+        <article class="doc-section reveal" id="retention">
+          <h2>4. Storage locations, security, and retention</h2>
+          <ul>
+            <li>Actual hosting and database storage regions and encryption/access-control practices.</li>
+            <li>Defined retention periods for uploaded files, combined result tables, operational logs, and backups.</li>
+          </ul>
+        </article>
+
+        <article class="doc-section reveal" id="rights">
+          <h2>5. Deletion procedures and user rights</h2>
+          <p>
+            Customers can request access to or deletion of account records and uploaded contact batches through the designated privacy contact or via <a href="/support" style="color: var(--accent-strong); font-weight: 700;">Support</a>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

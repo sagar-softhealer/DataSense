@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroShowcase from '../components/HeroShowcase.astro';
+import TokenEstimator from '../components/TokenEstimator.astro';
+import TrialBanner from '../components/TrialBanner.astro';
+import { HOME_WORKFLOW_PILLARS, PRICING_PLANS, SITE } from '../data/datasense';
+
+const previewPlans = PRICING_PLANS.slice(0, 2);
+---
+
+<BaseLayout title={`${SITE.brand} — ${SITE.tagline}`} description={SITE.description}>
+  <section class="hero-band hero-band-centered">
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>EMAIL &amp; WHATSAPP VERIFICATION</span>
+        <h1>Check email and WhatsApp in <em>one upload.</em></h1>
+        <p class="hero-description">
+          Verify email addresses and WhatsApp registration, review domain details, and export combined results in one file.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="/pricing#trial">
+            Start Your 7-Day Free Trial <span class="button-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="/pricing">
+            View Pricing <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="trial-note">
+          <span class="trial-icon" aria-hidden="true">7d</span>
+          <span class="trial-note-text">
+            <b>7-day free trial included</b>
+            <small>Get 20 tokens daily for seven days — 1 token per email or WhatsApp check.</small>
+          </span>
+        </div>
+      </div>
+
+      <HeroShowcase />
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="Workflow highlights">
+    <div class="wrap trust-inner" data-stagger-group>
+      <span class="trust-label reveal">ONE CONTACT-VERIFICATION WORKFLOW</span>
+      <span class="trust-item reveal"><i>01</i> One upload for both channels</span>
+      <span class="trust-item reveal"><i>02</i> Domain details included</span>
+      <span class="trust-item reveal"><i>03</i> Upfront token estimate</span>
+      <span class="trust-item reveal"><i>04</i> Single combined export</span>
+    </div>
+  </section>
+
+  <section class="section-space wrap" aria-labelledby="workflow-overview-title">
+    <div class="section-heading reveal">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>COMBINED WORKFLOW</span>
+      <h2 id="workflow-overview-title">One workflow for your <em>contact list.</em></h2>
+      <p>
+        Select either check individually or run both together, review outcomes in one place, and export your working list.
+      </p>
+    </div>
+
+    <div class="workflow-pillars-grid" data-stagger-group>
+      {HOME_WORKFLOW_PILLARS.map((item) => (
+        <article class="pillar-card reveal">
+          <div class="pillar-top">
+            <span class="pillar-index">{item.index}</span>
+            <span class="pillar-badge">{item.badge}</span>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="channel-grid" data-stagger-group>
+      <article class="product-feature reveal">
+        <div class="feature-top">
+          <span class="feature-symbol email-symbol" aria-hidden="true">@</span>
+          <span class="feature-index">CHECK 01 / EMAIL + DOMAIN</span>
+        </div>
+        <h3>Email validation with domain details.</h3>
+        <p>
+          Review available validation signals alongside domain details returned with each email check.
+        </p>
+
+        <div class="validation-demo" data-validation-demo="email">
+          <div class="demo-header">
+            <span class="demo-label">Email Verification</span>
+            <button class="demo-replay" type="button">Replay ↻</button>
+          </div>
+          <div class="demo-input">
+            <span aria-hidden="true">@</span>
+            <code>alex@studio.co</code>
+          </div>
+          <div class="demo-progress" aria-hidden="true"><i></i></div>
+          <ol class="demo-steps">
+            <li><span class="demo-tick" aria-hidden="true">✓</span>Format and syntax check</li>
+            <li><span class="demo-tick" aria-hidden="true">✓</span>Domain details &amp; MX signals</li>
+            <li><span class="demo-tick" aria-hidden="true">✓</span>Conclusive signal recorded</li>
+          </ol>
+          <div class="demo-result">✓ Valid · Domain details included (no extra token)</div>
+        </div>
+
+        <div class="feature-line">
+          <span>Uses 1 token from your balance</span>
+          <b>Domain details included</b>
+        </div>
+      </article>
+
+      <article class="product-feature reveal">
+        <div class="feature-top">
+          <span class="feature-symbol whatsapp-symbol" aria-hidden="true">☎</span>
+          <span class="feature-index">CHECK 02 / WHATSAPP</span>
+        </div>
+        <h3>WhatsApp registration checks.</h3>
+        <p>
+          Verify whether phone numbers in your contact list are registered on WhatsApp before outreach.
+        </p>
+
+        <div class="validation-demo" data-validation-demo="whatsapp">
+          <div class="demo-header">
+            <span class="demo-label">WhatsApp Verification</span>
+            <button class="demo-replay" type="button">Replay ↻</button>
+          </div>
+          <div class="demo-input">
+            <span aria-hidden="true">☎</span>
+            <code>+1 202 555 0147</code>
+          </div>
+          <div class="demo-progress" aria-hidden="true"><i></i></div>
+          <ol class="demo-steps">
+            <li><span class="demo-tick" aria-hidden="true">✓</span>Phone column matched</li>
+            <li><span class="demo-tick" aria-hidden="true">✓</span>Registration lookup complete</li>
+            <li><span class="demo-tick" aria-hidden="true">✓</span>Unknowns clearly separated</li>
+          </ol>
+          <div class="demo-result">✓ Registered · Combined with contact row</div>
+        </div>
+
+        <div class="feature-line">
+          <span>Uses 1 token from your balance</span>
+          <b>Unknowns uncharged</b>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="workflow-band section-space" aria-labelledby="token-preview-title">
+    <div class="wrap">
+      <div class="section-heading reveal" style="margin-bottom: 30px;">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>TRANSPARENT TOKEN RULES</span>
+        <h2 id="token-preview-title">Know your token usage <em>before you start.</em></h2>
+        <p>
+          Estimate required tokens for email checks, WhatsApp checks, or both together before processing your list.
+        </p>
+      </div>
+      <TokenEstimator />
+    </div>
+  </section>
+
+  <section class="section-space wrap" aria-labelledby="teams-title">
+    <div class="section-heading reveal">
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>PLANS FOR EVERY WORKFLOW</span>
+      <h2 id="teams-title">Built for <em>individuals and teams.</em></h2>
+      <p>
+        Work independently with an Individual subscription or share tokens and manage access with an Organization subscription.
+      </p>
+    </div>
+
+    <div class="plan-grid-2" data-stagger-group>
+      {previewPlans.map((plan) => (
+        <article class:list={['plan-card', plan.featured && 'plan-featured', 'reveal']}>
+          {plan.featured && <span class="popular-label">SHARED WORKSPACE</span>}
+          <p class="plan-name">{plan.name}</p>
+          <p class="plan-detail">{plan.tagline}</p>
+          <div class="plan-price-row">
+            <strong>{plan.monthlyUsd}</strong>
+            <span>/ month · {plan.monthlyInr} in India</span>
+          </div>
+          <p class="plan-subprice">
+            Yearly: {plan.yearlyUpfrontUsd} USD ({plan.yearlyUpfrontInr} INR) upfront — Save 20%
+          </p>
+          <div class="plan-includes">
+            {plan.highlights.slice(0, 4).map((item) => (
+              <span><i>✓</i>{item}</span>
+            ))}
+          </div>
+          <a class:list={['button', plan.featured ? '' : 'button-outline']} href="/pricing">
+            Find Your Plan <span class="button-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-bottom: clamp(64px, 7vw, 100px);">
+    <TrialBanner />
+  </div>
+</BaseLayout>

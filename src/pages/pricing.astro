@@ -1,0 +1,334 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  INCLUDED_FEATURES,
+  PRICING_PLANS,
+  SITE,
+  TOKEN_BILLING_RULES,
+  TOKEN_COVERAGE_EXAMPLES,
+  TRIAL_ALLOWANCE,
+  TRIAL_NOTES,
+} from '../data/datasense';
+---
+
+<BaseLayout
+  title={`Pricing — ${SITE.brand}`}
+  description="Simple plans and one shared token balance for email and WhatsApp verification. Compare Individual, Organization, and Custom Organization."
+>
+  <section class="page-hero">
+    <div class="wrap page-hero-grid">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>PRICING &amp; TOKENS</span>
+        <h1>Simple plans. One token balance <em>for your checks.</em></h1>
+        <p class="lead">
+          Choose a plan for yourself or your organization. Use your tokens for email checks, WhatsApp checks, or a combination of both.
+        </p>
+      </div>
+      <aside class="page-hero-meta">
+        <small>Regional pricing</small>
+        <p>
+          INR and USD amounts are regional selling prices, not live currency conversions. Applicable taxes are additional.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-space wrap" aria-labelledby="plans-grid-title">
+    <div class="pricing-controls reveal">
+      <div class="segmented-toggle" role="group" aria-label="Billing interval">
+        <button class="segmented-btn" type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+        <button class="segmented-btn" type="button" data-billing="yearly" aria-pressed="false">
+          Yearly <span class="save-pill">Save 20%</span>
+        </button>
+      </div>
+
+      <div class="segmented-toggle" role="group" aria-label="Regional currency">
+        <button class="segmented-btn" type="button" data-currency="usd" aria-pressed="true">USD ($)</button>
+        <button class="segmented-btn" type="button" data-currency="inr" aria-pressed="false">INR (₹)</button>
+      </div>
+    </div>
+
+    <h2 id="plans-grid-title" class="skip-link">Subscription plans</h2>
+    <div class="plan-grid-3" data-stagger-group>
+      {PRICING_PLANS.map((plan) => (
+        <article
+          class:list={['plan-card', plan.featured && 'plan-featured', 'reveal']}
+          data-plan-card={plan.id}
+          data-monthly-usd={plan.monthlyUsd}
+          data-monthly-inr={plan.monthlyInr}
+          data-yearly-eff-usd={plan.yearlyEffectiveUsd}
+          data-yearly-eff-inr={plan.yearlyEffectiveInr}
+          data-yearly-upfront-usd={plan.yearlyUpfrontUsd}
+          data-yearly-upfront-inr={plan.yearlyUpfrontInr}
+        >
+          {plan.featured && <span class="popular-label">SHARED WORKSPACE</span>}
+          <p class="plan-name">{plan.name}</p>
+          <p class="plan-detail">{plan.tagline}</p>
+
+          <div class="plan-price-row">
+            <strong data-plan-price>{plan.monthlyUsd}</strong>
+            <span data-plan-unit>{plan.id === 'custom' ? '' : '/ month'}</span>
+          </div>
+          <p class="plan-subprice" data-plan-subprice>
+            {plan.id === 'custom'
+              ? 'Custom allocation · Negotiated billing'
+              : `${plan.monthlyInr} / month · Yearly: ${plan.yearlyUpfrontUsd} upfront`}
+          </p>
+
+          <div class="plan-includes">
+            <span><i>✓</i>{plan.tokensMonthly} tokens / month ({plan.tokensYearlyTotal} / 12 mo)</span>
+            <span><i>✓</i>Included users: {plan.users}</span>
+            {plan.highlights.slice(2).map((item) => (
+              <span><i>✓</i>{item}</span>
+            ))}
+          </div>
+
+          <a class:list={['button', plan.featured ? '' : 'button-outline']} href={plan.ctaHref}>
+            {plan.ctaLabel} <span class="button-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="callout-card reveal" style="margin-top: 28px;">
+      <h3>Subscription allowance summary</h3>
+      <p>
+        Subscription tokens are issued monthly, including on yearly subscriptions. Unused subscription tokens expire at the end of their monthly allowance period; they do not roll over.
+      </p>
+    </div>
+  </section>
+
+  <section class="workflow-band section-space" aria-labelledby="features-matrix-title">
+    <div class="wrap">
+      <div class="section-heading reveal">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>INCLUDED FEATURES</span>
+        <h2 id="features-matrix-title">Compare every <em>plan capability.</em></h2>
+        <p>Every plan includes the combined email and WhatsApp verification workflow, domain details, and exports.</p>
+      </div>
+
+      <div class="data-table-wrap reveal" style="margin-bottom: 44px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Individual</th>
+              <th>Organization</th>
+              <th>Custom Organization</th>
+            </tr>
+          </thead>
+          <tbody>
+            {INCLUDED_FEATURES.map((row) => (
+              <tr>
+                <td><strong>{row.feature}</strong></td>
+                <td>{row.individual}</td>
+                <td>{row.organization}</td>
+                <td>{row.custom}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-heading reveal" style="margin-bottom: 24px;">
+        <h2 style="font-size: clamp(1.55rem, 2.8vw, 2.1rem);">What your monthly tokens can cover</h2>
+        <p>
+          The following are alternative examples, not separate allowances. All checks draw from the same balance.
+        </p>
+      </div>
+
+      <div class="data-table-wrap reveal">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Example use</th>
+              <th class="num">Individual: 5,000 tokens</th>
+              <th class="num">Organization: 15,000 tokens</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TOKEN_COVERAGE_EXAMPLES.map((row) => (
+              <tr>
+                <td>{row.scenario}</td>
+                <td class="num">{row.individual}</td>
+                <td class="num">{row.organization}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 14px; color: var(--muted); font-size: 0.9rem;">
+        Organization tokens belong to the workspace and are shared across its three users. Each member does not receive a separate 15,000-token allowance.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-space wrap" id="trial" aria-labelledby="trial-details-title">
+    <div class="trial-section reveal" style="margin-bottom: 36px;">
+      <div class="trial-copy">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>SEVEN-DAY FREE TRIAL</span>
+        <h2 id="trial-details-title">Try the combined workflow <em>before choosing a subscription.</em></h2>
+        <p>
+          Test upload mapping, check selection, combined result filtering, and domain details for seven days with 20 daily tokens (1 token per email or WhatsApp check).
+        </p>
+        <a class="button button-light" href="/contact">
+          Start Your Free Trial <span class="button-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="trial-allowance">
+        <div class="allowance-head">
+          <span class="allowance-mark" aria-hidden="true">7d</span>
+          <div>
+            <span>TRIAL ALLOWANCE</span>
+            <b>7 days · 1 user</b>
+          </div>
+        </div>
+        {TRIAL_ALLOWANCE.map((row) => (
+          <div class="allowance-row">
+            <span>{row.label}</span>
+            <b style="font-size: 0.95rem; text-align: right;">{row.value}</b>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="rules-grid reveal" data-stagger-group>
+      {TRIAL_NOTES.map((note, idx) => (
+        <div class="rule-item reveal">
+          <span class="rule-num">0{idx + 1}</span>
+          <p>{note}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="workflow-band section-space" aria-labelledby="topup-title">
+    <div class="wrap">
+      <div class="section-heading reveal">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>ADDITIONAL TOKENS &amp; RULES</span>
+        <h2 id="topup-title">Top-ups and <em>token billing rules.</em></h2>
+        <p>
+          Need extra checks on a paid plan? Add 1,000 tokens at <strong data-topup-price>$3</strong> (valid for 12 months from purchase).
+        </p>
+      </div>
+
+      <div class="data-table-wrap reveal" style="margin-bottom: 32px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Top-up pack</th>
+              <th class="num">USD price</th>
+              <th class="num">INR price</th>
+              <th>Validity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1,000 additional tokens</strong></td>
+              <td class="num">$3</td>
+              <td class="num">₹300</td>
+              <td>12 months from purchase (paid plans only)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rules-grid" data-stagger-group>
+        {TOKEN_BILLING_RULES.map((rule, idx) => (
+          <div class="rule-item reveal">
+            <span class="rule-num">{String(idx + 1).padStart(2, '0')}</span>
+            <p>{rule}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="callout-card reveal" style="margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+        <div>
+          <h3>Need a plan built around your organization?</h3>
+          <p>Contact us for larger token allocations, more users, or specific workflow and support requirements.</p>
+        </div>
+        <a class="button" href="/contact?type=custom">
+          Contact Us <span class="button-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const setupPricingControls = () => {
+    const billingBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-billing]'));
+    const currencyBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-currency]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-plan-card]'));
+    const topupEl = document.querySelector<HTMLElement>('[data-topup-price]');
+    if (!billingBtns.length || !cards.length) return;
+
+    let billing: 'monthly' | 'yearly' = 'monthly';
+    let currency: 'usd' | 'inr' = 'usd';
+
+    const render = (animate = false) => {
+      billingBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.billing === billing)));
+      currencyBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.currency === currency)));
+
+      if (topupEl) {
+        topupEl.textContent = currency === 'usd' ? '$3' : '₹300';
+      }
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      cards.forEach((card) => {
+        const id = card.dataset.planCard;
+        const priceEl = card.querySelector<HTMLElement>('[data-plan-price]');
+        const unitEl = card.querySelector<HTMLElement>('[data-plan-unit]');
+        const subEl = card.querySelector<HTMLElement>('[data-plan-subprice]');
+        if (!priceEl || !unitEl || !subEl) return;
+
+        if (id === 'custom') {
+          priceEl.textContent = 'Contact us';
+          unitEl.textContent = '';
+          subEl.textContent = billing === 'yearly'
+            ? 'Negotiated yearly allocation & support terms'
+            : 'Custom monthly allocation & user seats';
+          return;
+        }
+
+        if (billing === 'monthly') {
+          priceEl.textContent = currency === 'usd' ? (card.dataset.monthlyUsd || '') : (card.dataset.monthlyInr || '');
+          unitEl.textContent = '/ month';
+          const alt = currency === 'usd' ? card.dataset.monthlyInr : card.dataset.monthlyUsd;
+          const upfront = currency === 'usd' ? card.dataset.yearlyUpfrontUsd : card.dataset.yearlyUpfrontInr;
+          subEl.textContent = `Regional alt: ${alt} / mo · Yearly: ${upfront} upfront`;
+        } else {
+          priceEl.textContent = currency === 'usd' ? (card.dataset.yearlyEffUsd || '') : (card.dataset.yearlyEffInr || '');
+          unitEl.textContent = '/ mo (billed yearly)';
+          const upfront = currency === 'usd' ? card.dataset.yearlyUpfrontUsd : card.dataset.yearlyUpfrontInr;
+          subEl.textContent = `Paid upfront: ${upfront} / year · Save 20%`;
+        }
+
+        if (animate && !reduced) {
+          gsap.fromTo(priceEl, { y: 8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.25, ease: 'power2.out' });
+        }
+      });
+    };
+
+    billingBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        billing = (btn.dataset.billing as 'monthly' | 'yearly') || 'monthly';
+        render(true);
+      });
+    });
+
+    currencyBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currency = (btn.dataset.currency as 'usd' | 'inr') || 'usd';
+        render(true);
+      });
+    });
+
+    render(false);
+  };
+
+  document.addEventListener('astro:page-load', setupPricingControls);
+</script>

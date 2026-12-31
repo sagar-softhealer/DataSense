@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/datasense';
+
+const sections = [
+  { id: 'commercial', title: '1. Commercial and token terms' },
+  { id: 'limitations', title: '2. Verification limitations' },
+  { id: 'accounts', title: '3. Accounts and data rights' },
+  { id: 'billing', title: '4. Renewals, cancellations, and refunds' },
+  { id: 'governance', title: '5. Availability and governing terms' },
+];
+---
+
+<BaseLayout
+  title={`Terms of Service — ${SITE.brand}`}
+  description="Terms for using Data Sense, including subscription allowances, monthly token issuance, top-up validity, and verification limitations."
+>
+  <section class="page-hero">
+    <div class="wrap page-hero-grid">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>TERMS OF SERVICE</span>
+        <h1>Terms for using <em>Data Sense.</em></h1>
+        <p class="lead">
+          This page explains account responsibilities, permitted use, subscriptions, token charging, and the limitations of verification results.
+        </p>
+      </div>
+      <aside class="page-hero-meta">
+        <small>Pre-publication outline</small>
+        <p>
+          Final terms must match implemented billing behavior, refund rules (no separate refund-policy page is planned), and legal entity details.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-space wrap">
+    <div class="doc-grid">
+      <nav class="doc-toc" aria-label="Terms of Service sections">
+        <small>On this page</small>
+        <ul>
+          {sections.map((s) => (
+            <li><a href={`#${s.id}`}>{s.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="doc-content">
+        <article class="doc-section reveal" id="commercial">
+          <h2>1. Commercial and token terms</h2>
+          <ul>
+            <li>Prices, included user seats, and allowances match those published on the <a href="/pricing" style="color: var(--accent-strong); font-weight: 700;">Pricing</a> page in the selected billing currency (USD or INR), plus applicable taxes.</li>
+            <li>Subscription tokens are issued monthly on both monthly and yearly subscriptions; unused monthly tokens expire at the end of each monthly period.</li>
+            <li>Purchased top-up tokens (1,000 tokens for $3 / ₹300 on paid plans) remain valid for 12 months from purchase.</li>
+            <li>The 7-day free trial provides 20 tokens per day (1 token per email or WhatsApp check) without daily carryover.</li>
+            <li>Completed conclusive checks consume 1 token per check (2 tokens when running both email and WhatsApp on a contact); unknown results, provider errors, and pre-processing duplicates do not consume tokens.</li>
+          </ul>
+        </article>
+
+        <article class="doc-section reveal" id="limitations">
+          <h2>2. Verification limitations</h2>
+          <p>
+            WhatsApp results indicate registration at the time of checking, not recent activity or guaranteed message delivery. Email results reflect available validation signals, not a guarantee that a message will reach an inbox. Results may change over time, and uncertain outcomes remain marked as unknown.
+          </p>
+        </article>
+
+        <article class="doc-section reveal" id="accounts">
+          <h2>3. Account eligibility and customer data responsibility</h2>
+          <ul>
+            <li>Account ownership, security responsibilities, and organization-member access controls.</li>
+            <li>The customer’s responsibility to hold appropriate legal rights and permissions to upload and process contact data.</li>
+            <li>Acceptable use requirements and prohibited activities.</li>
+          </ul>
+        </article>
+
+        <article class="doc-section reveal" id="billing">
+          <h2>4. Renewals, plan changes, and refunds</h2>
+          <ul>
+            <li>Subscription renewal cadence, cancellation timing, upgrades/downgrades, and payment-failure handling.</li>
+            <li>Applicable payment and refund treatment integrated directly into these Terms (no separate refund-policy page is included).</li>
+          </ul>
+        </article>
+
+        <article class="doc-section reveal" id="governance">
+          <h2>5. Availability, liability, and legal identity</h2>
+          <ul>
+            <li>Legal business identity, registered address, and contact information.</li>
+            <li>Service availability, suspension, termination, liability limits, governing law, and dispute resolution.</li>
+            <li>Effective date and notification process for updates to these Terms.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

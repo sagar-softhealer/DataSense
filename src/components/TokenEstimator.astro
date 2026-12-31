@@ -1,0 +1,85 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = 'Preview token usage before you run a job.',
+  subtitle = 'You receive one unified token balance. Spend those tokens on email checks, WhatsApp checks, or any mix of both — 1 token per conclusive check.',
+} = Astro.props;
+---
+
+<div class="estimator-card reveal" data-token-estimator>
+  <div class="estimator-controls">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>ONE UNIFIED TOKEN BALANCE</span>
+      <h3 style="font-family: var(--display); font-size: 1.5rem; margin-bottom: 8px;">{title}</h3>
+      <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 0;">{subtitle}</p>
+    </div>
+
+    <div>
+      <div class="estimator-label-row">
+        <label for="contact-slider">Contacts in your upload</label>
+        <span class="estimator-count-badge" data-contact-count>1,000 contacts</span>
+      </div>
+      <input
+        id="contact-slider"
+        class="range-slider"
+        type="range"
+        min="100"
+        max="15000"
+        step="100"
+        value="1000"
+        data-contact-slider
+      />
+      <div class="preset-row" style="margin-top: 10px;">
+        <button class="preset-btn" type="button" data-preset="1000" aria-pressed="true">1,000</button>
+        <button class="preset-btn" type="button" data-preset="2500">2,500</button>
+        <button class="preset-btn" type="button" data-preset="5000">5,000</button>
+        <button class="preset-btn" type="button" data-preset="15000">15,000</button>
+      </div>
+    </div>
+
+    <div>
+      <p style="font-weight: 700; font-size: 0.92rem; margin-bottom: 10px;">Checks per contact (from the same token balance)</p>
+      <div class="check-mode-group check-mode-two" role="group" aria-label="Checks per contact">
+        <button class="mode-btn" type="button" data-checks-per-contact="1" aria-pressed="false">
+          <span>Single check per contact</span>
+          <small>Either Email or WhatsApp · 1 token / contact</small>
+        </button>
+        <button class="mode-btn" type="button" data-checks-per-contact="2" aria-pressed="true">
+          <span>Both checks per contact</span>
+          <small>Email + WhatsApp together · 2 tokens / contact</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="estimator-summary">
+    <div>
+      <small class="kicker">Estimated tokens needed</small>
+      <div class="estimator-total" data-total-tokens>2,000 tokens</div>
+      <p style="color: rgb(255 255 255 / 74%); font-size: 0.85rem; margin-bottom: 0;">
+        Every token works for both email and WhatsApp — no separate channel-specific tokens.
+      </p>
+
+      <div class="estimator-breakdown">
+        <div><span>Rate</span><b data-rate-label>2 tokens / contact</b></div>
+        <div><span>Token flexibility</span><b>Email, WhatsApp, or any mix</b></div>
+        <div><span>Domain details (with email)</span><b>0 extra tokens</b></div>
+      </div>
+    </div>
+
+    <div>
+      <p class="estimator-note">
+        Unknown results, provider errors, and duplicates removed before processing do not consume tokens.
+      </p>
+      <div style="margin-top: 16px;">
+        <a class="button button-light button-small" href="/pricing">
+          Compare monthly plans <span class="button-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
